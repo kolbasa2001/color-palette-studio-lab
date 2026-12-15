@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Color Palette Studio · OKLCH</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f7;color:#17191d;font:14px/1.45 "Segoe UI",Arial,sans-serif;--line:#e1e3e7;--muted:#58616d}button,input,select{font:inherit;color:inherit}button,select,input[type=color],input[type=range]{cursor:pointer}button,select,input[type=text]{border:1px solid #d6dae0;background:#fff;border-radius:8px;min-height:35px;padding:6px 11px}button:hover{background:#f0f2f5;border-color:#aaaeb6}button:disabled{opacity:.42;cursor:default}input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #82a6fa;outline-offset:2px}.solid,.solid:hover{background:#191c22;color:white;border-color:#191c22}.solid:hover{background:#353943}header{background:white;border-bottom:1px solid var(--line)}.bar,main{max-width:1512px;margin:auto;padding:0 3vw}.bar,.row,.fields,.tools,.tabs,.mini,.brand{display:flex;align-items:center;gap:10px}.bar,.row{justify-content:space-between}.bar{height:70px}.brand{font-weight:650;font-size:18px;letter-spacing:-.6px}.brand i{width:26px;height:26px;background:linear-gradient(90deg,#a4c6ff 31%,white 31% 35%,#397bfa 35% 66%,white 66% 70%,#1d3768 70%);border-radius:7px;transform:skewX(-11deg);margin-right:3px}.tag,small,.hint,.meta{font-size:12px;color:var(--muted);font-weight:400;letter-spacing:0}.tag{padding:3px 7px;background:#f2f3f5;border-radius:5px;margin-left:5px}main{display:grid;grid-template-columns:258px minmax(0,1fr);gap:22px;padding-top:24px;padding-bottom:50px}aside,article{background:white;border:1px solid var(--line);border-radius:15px;min-width:0}aside{padding:20px;align-self:start}article{padding:22px 24px}article+article{margin-top:18px}h1,h2,h3,p{margin:0}h1{font-size:25px;letter-spacing:-.85px}h2{font-size:17px;letter-spacing:-.3px}h3{font-size:14px}label,.lbl{font-size:13px;font-weight:550;display:block;margin:15px 0 6px}.fields>*{min-width:0;flex:1}.fields input[type=color]{flex:0 0 37px;height:36px;border:0;background:none;padding:0}input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border-radius:8px;border:1px solid #0001}input[type=text],.mono,output{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}select{width:100%}hr{border:none;border-top:1px solid var(--line);margin:20px 0}output{float:right;color:#4e5864;font-size:12px}input[type=range]{accent-color:#252a32;width:100%;margin:2px 0}.hint{margin-top:10px;line-height:1.55}.samples{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.samples button{min-height:26px;padding:0;border:1px solid #0002;border-radius:6px}.samples button:hover{outline:2px solid #8e98ab}.scroll{overflow-x:auto;padding:4px;margin:12px -4px 0}.strip{display:flex;gap:5px;min-width:635px}.sw{flex:1;min-width:0;padding:0 0 6px;border:1px solid transparent;text-align:center;border-radius:10px;background:transparent}.sw i{border-radius:8px;display:block;height:clamp(90px,9vw,154px);background:var(--sw);box-shadow:inset 0 0 0 1px #0000000c;position:relative}.sw strong,.sw small{display:block}.sw strong{font-size:13px;margin:9px 0 2px}.sw small{font:clamp(10px,.87vw,13px) Consolas,monospace}.sw.selected i{outline:2px solid #181b22;outline-offset:2px}.sw em{position:absolute;top:7px;left:50%;transform:translateX(-50%);background:#fff;color:#1c2330;font:600 10px/20px "Segoe UI";font-style:normal;padding:0 5px;border-radius:5px;white-space:nowrap}.sw u{width:7px;height:7px;background:#fff;border-radius:50%;box-shadow:0 0 0 1px #0004;position:absolute;bottom:9px;right:9px}.legend{display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:10px 0}.legend b{color:#1d2634}.editor{border-top:1px solid var(--line);margin-top:16px;padding-top:17px;display:flex;flex-wrap:wrap;gap:9px;align-items:center}.editor input[type=text]{width:94px}.editor .mono{font-size:12px;color:#434c59;margin-right:auto}.editor button{font-size:13px}.warn{color:#7b3b07;background:#fff4dc;border-radius:7px;padding:9px 11px;font-size:13px}.warn:empty{display:none}.tabs{gap:20px;border-bottom:1px solid var(--line);overflow:auto;margin:-6px 0 18px}.tabs button{background:none;border:none;border-radius:0;padding:7px 0 13px;color:var(--muted);font-weight:600;white-space:nowrap;border-bottom:2px solid transparent}.tabs button[aria-pressed=true]{color:#14181e;border-color:#14181e}.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.meta select{width:auto;min-height:31px}.mini{width:100%;border:1px solid transparent;display:grid;grid-template-columns:112px minmax(0,1fr) 68px;margin:5px 0;text-align:left;padding:7px;font-size:13px}.mini[aria-pressed=true]{border-color:#9ca4b0;background:#f6f7fa}.mini small{text-align:right}.band{display:flex;gap:2px}.band i{flex:1;height:32px;border-radius:4px;box-shadow:inset 0 0 0 1px #0001}.chart{width:100%;display:block;min-width:570px}.plot{overflow:auto}.sheet{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.theme{padding:15px;border-radius:11px;background:#f3f4f6}.night{background:#161b25;color:#fff}.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;font-size:12px;margin:7px 0 12px}.trio span{display:block;padding:9px 0;border-radius:6px;font-size:14px;box-shadow:inset 0 0 0 1px #80808029;margin:5px 0}.theme p{font-size:12px;margin-top:12px}.theme .bad{color:#a72413}.night .bad{color:#ffa79f}.theme button{color:#1d2431;font-size:12px}.ft{margin:13px 1px;color:#606a75;font-size:12px}#msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:12px 17px;border-radius:10px;background:#161c28;color:white;max-width:90vw;z-index:4}#msg:empty{display:none}.small{padding:4px 9px;min-height:30px;font-size:12px}.check{margin:0;font-weight:400}input[type=checkbox]{accent-color:#212936;vertical-align:middle}
+@media(max-width:1140px){main{grid-template-columns:224px minmax(0,1fr);gap:14px;padding:16px}article,aside{padding:16px}.sheet{grid-template-columns:1fr}.bar{padding:0 16px}.sw small{font-size:10px}}
+@media(max-width:930px){main{grid-template-columns:1fr}.group{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.samples{grid-template-columns:repeat(10,1fr)}aside hr{margin:12px 0}.strip{min-width:650px}.bar{height:auto;min-height:62px;flex-wrap:wrap;padding:12px 16px}.tag{display:none}.bar button{font-size:12px}.brand{font-size:16px}.row{flex-wrap:wrap}.editor .mono{width:100%}}
+@media(max-width:540px){main{padding:9px}article,aside{padding:13px}.group{display:block}.mini{grid-template-columns:90px minmax(0,1fr) 46px;gap:4px;font-size:11px}.tabs{gap:12px}.tabs button{font-size:12px}.meta select{max-width:130px}h1{font-size:22px}.mini small{font-size:10px}.bar .tools{width:100%}.samples{gap:4px}aside{order:2}.main{order:1}.sw i{height:82px}}
+.main{min-width:0}.backdrop{border:1px solid var(--line);border-radius:8px;display:flex;gap:4px;padding:4px}.backdrop button{width:24px;min-height:23px;border:1px solid #0002;border-radius:4px;padding:0}.backdrop [aria-pressed=true]{outline:1px solid #52617a;outline-offset:1px}.scroll{border-radius:10px;padding:10px 6px;margin:12px -6px 0}.scroll.dim .sw{color:#fff}.scroll.dim .sw small{color:#eee}.scroll.dim .sw.selected i{outline-color:white}.scroll.dim .sw:hover{background:#ffffff14}.sw.selected i{outline-offset:1px}.sw i{box-shadow:inset 0 0 0 1px #8882}
+@media(max-width:540px){.main{min-width:0}.tools{gap:6px;flex-wrap:wrap}.bar button{padding:5px 8px}.editor{gap:6px}.row .tools{width:100%;justify-content:space-between}.trio span{font-size:13px}.theme{padding:10px}}
+</style></head>
+<body><header><div class="bar"><div class="brand"><i></i>Color Palette Studio <span class="tag">OKLCH · Lab 01</span></div><div class="tools"><button id="undo">Отменить</button><button id="reset">Сбросить</button><button class="solid" id="copy">Скопировать HEX</button></div></div></header>
+<main><aside><h2>Параметры</h2><div class="group"><div><label for="base">Исходный цвет</label><div class="fields"><input aria-label="Выбрать цвет" type="color" id="picker"><input type="text" id="base" maxlength="7" spellcheck="false"></div></div><div><label for="profile">Профиль</label><select id="profile"></select></div>
+<div class="fields"><div><label for="count">Оттенков</label><select id="count"></select></div><div><label for="fixed">Позиция</label><select id="fixed"></select></div></div>
+<div><label for="spacing">Расстояние</label><select id="spacing"><option value="index">По порядку</option><option value="number">По номерам</option></select></div></div>
+<hr><h3>Форма шкалы</h3>
+<label for="bend">Изгиб светлоты <output id="bendV"></output></label><input id="bend" type="range" min="-.8" max=".8" step=".01">
+<label for="chroma">Цветность <output id="chromaV"></output></label><input id="chroma" type="range" min="0" max="1.6" step=".01">
+<label for="hue">Сдвиг тона <output id="hueV"></output></label><input id="hue" type="range" min="-35" max="35" step="1">
+<p class="hint">Сдвиг тона действует от крайних опор к краям шкалы. Серые остаются серыми.</p><hr>
+<div class="row"><h3>Тестовые цвета</h3><button class="small" id="all">Все 10</button></div><p class="hint" style="margin-bottom:10px">Выбери цвет и проверь те же настройки. Ручные опоры останутся.</p><div class="samples" id="samples"></div>
+</aside>
+<div class="main"><article><div class="row"><div><h1 id="title"></h1><p class="meta" id="sub"></p></div><div class="tools"><div class="backdrop" role="group" aria-label="Фон шкалы"><button data-bg="#FFFFFF" style="background:white" title="Белый фон" aria-label="Белый фон" aria-pressed="true"></button><button data-bg="#747474" style="background:#747474" title="Серый фон" aria-label="Серый фон"></button><button data-bg="#000000" style="background:black" title="Чёрный фон" aria-label="Чёрный фон"></button></div></div><button id="clear" class="small">Снять опоры</button></div>
+<div class="scroll"><div class="strip" id="strip"></div></div><div class="legend" id="legend"></div>
+<div class="warn" id="warn"></div>
+<div class="editor"><b id="num"></b><input type="text" id="edit" aria-label="HEX выбранного оттенка" maxlength="7"><span class="mono" id="coords"></span><button id="pin"></button><button id="one">Копировать</button></div><p class="hint" id="note"></p>
+</article>
+<article><nav class="tabs"><button data-tab="profiles">Профили</button><button data-tab="curve">Кривые</button><button data-tab="compare">Два метода</button><button data-tab="check">Кнопка</button></nav><div id="view"></div></article><p class="ft">Локальный эксперимент · sRGB · Без отправки данных и автосохранения</p></div></main><div role="status" id="msg"></div>
+<script type="module">// Linear sRGB ↔ OKLab matrices by Björn Ottosson, public domain, 2021-01-25.
+// https://bottosson.github.io/posts/oklab/
+                                            
+const clamp=(n       ,min=0,max=1)=>Math.min(max,Math.max(min,n))
+const mod=(a       )=>(a%360+360)%360
+function normalize(value       ){
+  let s=value.trim().replace(/^#/,'').toUpperCase()
+  if(/^[A-F0-9]{3}$/.test(s)) s=s.split('').map(x=>x+x).join('')
+  if(!/^[A-F0-9]{6}$/.test(s))throw Error('Введите HEX из 3 или 6 знаков')
+  return '#'+s
+}
+function linear(hex       ){
+  return normalize(hex).slice(1).match(/../g) .map(x=>{
+    const a=parseInt(x,16)/255
+    return a<=.04045?a/12.92:((a+.055)/1.055)**2.4
+  })
+}
+function lch(hex       )    {
+  const [r,g,b]=linear(hex)
+  const x=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b)
+  const y=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b)
+  const z=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b)
+  const l=.2104542553*x+.793617785*y-.0040720468*z
+  const a=1.9779984951*x-2.428592205*y+.4505937099*z
+  const d=.0259040371*x+.7827717662*y-.808675766*z
+  const c=Math.hypot(a,d)
+  return c<1e-7?{l:r===1?1:l,c:0,h:0}:{l,c,h:mod(Math.atan2(d,a)*180/Math.PI)}
+}
+function rgb({l,c,h}    ){
+  const a=c*Math.cos(h*Math.PI/180),b=c*Math.sin(h*Math.PI/180)
+  const x=(l+.3963377774*a+.2158037573*b)**3
+  const y=(l-.1055613458*a-.0638541728*b)**3
+  const z=(l-.0894841775*a-1.291485548*b)**3
+  return [4.0767416621*x-3.3077115913*y+.2309699292*z,
+    -1.2684380046*x+2.6097574011*y-.3413193965*z,
+    -.0041960863*x-.7034186147*y+1.707614701*z]
+}
+const inside=(v         )=>v.every(n=>n>=-1e-7 && n<=1.0000001)
+function display(p    ){
+  let v=rgb(p),mapped=!inside(v)
+  if(mapped){
+    let lo=0,hi=p.c
+    for(let k=0;k<24;k++){
+      const c=(lo+hi)/2
+      if(inside(rgb({...p,c})))lo=c
+      else hi=c
+    }
+    v=rgb({...p,c:lo})
+  }
+  const hex='#'+v.map(x=>Math.round(255*clamp(x<=.0031308?12.92*x:1.055*x**(1/2.4)-.055)).toString(16).padStart(2,'0')).join('').toUpperCase()
+  return {hex,mapped}
+}
+function delta(p    ,q    ){
+  return Math.sqrt(Math.max(0,(p.l-q.l)**2+p.c*p.c+q.c*q.c-2*p.c*q.c*Math.cos((p.h-q.h)*Math.PI/180)))
+}
+function ratio(fg       ,bg       ){
+  const lum=(s       )=>{const [r,g,b]=linear(s);return .2126*r+.7152*g+.0722*b}
+  const a=lum(fg),b=lum(bg)
+  return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)
+}
+const pass=(r       )=>r>=4.5
+
+
+const version='0.1.0-lab.1'
+const steps=[50,100,150,200,300,400,500,600,700,800,900,950]
+const samples=['#FFFFFF','#000000','#808080','#FFFF00','#0000FF','#00FF00','#FF0000','#F8FAFC','#020617','#6366F1']
+const profiles={
+  Balanced:[.982,.16,.15,.68,.06,.32,1.35,-4,8],
+  'Tailwind-like':[.975,.185,.09,.63,.08,.42,1.65,-6,12],
+  'Material-like':[.99,.115,1/3,2/3,.035,.23,1.15,0,0],
+  Vibrant:[.97,.17,.19,.70,.14,.56,2.1,-10,17],
+  Neutral:[.986,.135,.21,.76,.024,.085,.38,0,0]
+}
+                                                                                                                                                                                       
+const initial        ={base:'#3B82F6',profile:'Balanced',count:11,fixed:null,pins:{},spacing:'index',bend:0,chroma:1,hue:0}
+function sequence(count       ,required         ,preferred         =[]){
+  const keep=new Set(required)
+  if(!Number.isInteger(count)||count<8||count>12||required.some(s=>!steps.includes(s)))throw Error('Недопустимая ступень или длина')
+  if(keep.size>count)throw Error('Для опор нужно минимум '+keep.size+' ступеней. Снимите закрепление или увеличьте шкалу.')
+  for(const s of [...preferred,50,900,500,100,800,200,700,300,400,600,950,150])if(steps.includes(s)&&keep.size<count)keep.add(s)
+  return [...keep].sort((a,b)=>a-b)
+}
+const lerp=(a       ,b       ,t       )=>a+(b-a)*t
+function generate(o        ,roleSteps         =[]){
+  const [hi,lo,a,b,cl,cd,p,hl,hd]=profiles[o.profile]
+  const used=Object.keys(o.pins).map(Number)
+  if(o.fixed!==null && used.includes(o.fixed))throw Error('На этой ступени уже есть ручная опора.')
+  if(o.count<used.length+1)throw Error('Для исходного цвета и опор нужно минимум '+(used.length+1)+' ступеней.')
+  const ns=sequence(o.count,used.concat(o.fixed??[]),roleSteps),n=ns.length-1
+  const base=normalize(o.base),src=lch(base)
+  const X=ns.map((s,i)=>o.spacing==='index'?i/n:(s-ns[0])/(ns[n]-ns[0]))
+  const q=(x       )=>3*a*x*(1-x)**2+3*b*x*x*(1-x)+x**3
+  const free=ns.filter(s=>!used.includes(s))
+  const error=(s       )=>Math.abs(lerp(hi,lo,q(X[ns.indexOf(s)]))-src.l)
+  const anchor=o.fixed??free.reduce((s,k)=>error(k)<error(s)-1e-12?k:s)
+  const locks={...o.pins,[anchor]:base}
+  const keys=ns.map((s,i)=>locks[s]?i:-1).filter(i=>i>=0)
+  const points=new Map            (keys.map(i=>[i,lch(locks[ns[i]])]))
+  const first=keys[0],last=keys.at(-1) 
+  // Virtual end points use the nearest real stop as their reference.
+  function edge(i       ,j       ,left        ){
+    if(i===j)return
+    const ref=points.get(j) 
+    points.set(i,{
+      l:left?Math.max(hi,ref.l+.68*(1-ref.l)):Math.min(lo,ref.l*.55),
+      c:ref.c*(left?cl:cd),
+      h:mod(ref.h+(left?hl:hd)+(left?-1:1)*o.hue)
+    })
+  }
+  edge(0,first,true);edge(n,last,false)
+  const boundaries=[...points.keys()].sort((a,b)=>a-b)
+  const colors=ns.map((step,i)=>{
+    const exact=locks[step]
+    let target=points.get(i)
+    if(!target){
+      const j=boundaries.findIndex(x=>x>i),u=boundaries[j-1],v=boundaries[j]
+      const A=points.get(u) ,B=points.get(v) 
+      const t=(X[i]-X[u])/(X[v]-X[u])
+      const f=(q(X[i])-q(X[u]))/(q(X[v])-q(X[u]))
+      const w=f+o.bend*f*(1-f)
+      const g=u<first?1-(1-t)**p:v>last?t**p:t
+      const ah=A.c?A.h:B.h,bh=B.c?B.h:A.h
+      target={l:lerp(A.l,B.l,w),c:lerp(A.c,B.c,g),h:mod(ah+(mod(bh-ah+180)-180)*t)}
+    }
+    const requested={...target,c:exact?target.c:target.c*o.chroma}
+    const {hex,mapped}=exact?{hex:normalize(exact),mapped:false}:display(requested)
+    return {step,hex,mapped,target:requested,actual:lch(hex),role:step===anchor?'base':exact?'pin':'generated'}
+  })
+  const issues         =[],seen=new Set        ()
+  if((src.l>.999999&&anchor!==ns[0])||(src.l<.000001&&anchor!==ns[n]))issues.push('Исходный цвет на границе светлоты. Попробуйте Auto или крайнюю ступень.')
+  for(let i=0;i<colors.length;i++){
+    const c=colors[i],prev=colors[i-1]
+    if(prev&&prev.actual.l+1e-7<c.actual.l)issues.push('Нарушен порядок светлоты '+prev.step+' → '+c.step)
+    seen.add(c.hex)
+  }
+  const duplicates=colors.length-seen.size
+  if(duplicates)issues.push('Повторяющихся HEX сверх первого — '+duplicates+'. Измените позицию или число опор.')
+  const gaps=colors.slice(1).map((c,i)=>delta(c.actual,colors[i].actual))
+  const unresolved=roleSteps.filter(s=>!ns.includes(s))
+  if(unresolved.length)issues.push('Требуют переназначения: '+unresolved.join(', '))
+  return {colors,anchor,issues,duplicates,gaps,unresolved}
+}
+                                                               
+
+
+                                         
+const templates=[[500,600,700],[400,300,200]]
+const inks=['#FFFFFF','#0F172A']
+function testGroup(colors        ,dark        ,steps         ,ink=inks[+dark]){
+  const list=steps.map(s=>colors.find(c=>c.step===s) )
+  if(list.some(x=>!x))throw Error('Ступень отсутствует')
+  const ratios=list.map(c=>ratio(c.hex,ink))
+  const valid=list.slice(1).every((c,i)=>(c.actual.l-list[i].actual.l)*(dark?1:-1)>0&&delta(c.actual,list[i].actual)>=.035)
+  return {list,ink,ratios,valid,ok:valid&&ratios.every(pass)}
+}
+function recommend(colors        ,dark        ){
+  const n=colors.length,template=templates[+dark]
+  // Match each requested step to the nearest available step, in order, without collisions.
+  const indexes         =[],seq=dark?[...colors].reverse():colors
+  for(const s of template){
+    const from=(indexes.at(-1)??-1)+1,to=n-3+indexes.length
+    let j=from
+    for(let i=from+1;i<=to;i++)if(Math.abs(seq[i].step-s)<Math.abs(seq[j].step-s))j=i
+    indexes.push(j)
+  }
+  const base=testGroup(colors,dark,indexes.map(i=>seq[i].step))
+  if(base.ok)return {base,best:base,changes:0}
+  let best                                  =null,changes=Infinity,distance=Infinity
+  const allowed=seq.filter(c=>pass(ratio(base.ink,c.hex)))
+  for(let i=0;i<allowed.length;i++)for(let j=i+1;j<allowed.length;j++)for(let k=j+1;k<allowed.length;k++){
+    const stops=[allowed[i],allowed[j],allowed[k]]
+    const edits=stops.filter((c,id)=>base.list[id].step!==c.step).length
+    if(edits>changes)continue
+    const dist=stops.reduce((s,c,id)=>s+delta(c.actual,base.list[id].actual),0)
+    if(edits===changes&&dist>=distance)continue
+    const candidate=testGroup(colors,dark,stops.map(s=>s.step))
+    if(candidate.ok){best=candidate;changes=edits;distance=dist}
+  }
+  return {base,best,changes}
+}
+
+const $=id=>document.getElementById(id)
+const opt=(n,v=n)=>'<option value="'+v+'">'+n+'</option>'
+const fmt=(x,n=2)=>x.toFixed(n).replace('.',',')
+const stripOf=g=>'<span class="band">'+g.colors.map(c=>'<i style="background:'+c.hex+'" title="'+c.step+' · '+c.hex+'"></i>').join('')+'</span>'
+const cv=g=>{let m=g.gaps.reduce((s,x)=>s+x,0)/g.gaps.length;return m?Math.sqrt(g.gaps.reduce((s,x)=>s+(x-m)**2,0)/g.gaps.length)/m:null}
+const spread=g=>cv(g)===null?'—':fmt(cv(g))
+let state=structuredClone(initial),selected=500,tab='profiles',metric='l',history=[],timer,saved=[false,false],drag=null,allMode=false
+function msg(s){$('msg').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('msg').textContent='',4300)}
+function change(patch,prior=state){
+  try{
+    const next={...state,...patch};generate(next)
+    if(JSON.stringify(prior)!==JSON.stringify(next)){
+      history.push({state:prior,saved:[...saved],selected});if(history.length>80)history.shift()
+      state=next;saved=[false,false]
+    }
+    if('base' in patch||'fixed' in patch||'profile' in patch)selected=generate(state).anchor
+    draw()
+  }catch(e){msg(e.message);draw()}
+}
+function preset(profile){change({profile,bend:0,chroma:1,hue:0})}
+function edit(hex){
+  const g=generate(state)
+  if(selected===g.anchor)change({base:hex})
+  else change({pins:{...state.pins,[selected]:hex}})
+}
+function copy(s){
+  const fallback=()=>window.prompt('Скопируйте значение',s)
+  if(!navigator.clipboard)return fallback()
+  navigator.clipboard.writeText(s).then(()=>msg('Скопировано'),fallback)
+}
+$('count').innerHTML=[8,9,10,11,12].map(n=>opt(n)).join('')
+$('profile').innerHTML=Object.keys(profiles).map(n=>opt(n)).join('')
+$('fixed').innerHTML=opt('Auto','')+steps.map(n=>opt(n)).join('')
+$('samples').innerHTML=samples.map(c=>'<button type="button" aria-label="'+c+'" title="'+c+'" data-base="'+c+'" style="background:'+c+'"></button>').join('')
+$('samples').onclick=e=>{if(e.target.dataset.base)change({base:e.target.dataset.base})}
+$('picker').onchange=e=>change({base:normalize(e.target.value)})
+for(const id of ['base','edit']){
+ $(id).onchange=e=>{try{const hex=normalize(e.target.value);if(id==='edit')edit(hex);else change({base:hex})}catch(err){msg(err.message);draw()}}
+ $(id).onkeydown=e=>{if(e.key==='Enter')e.target.blur();if(e.key==='Escape'){draw();e.target.blur()}}
+}
+$('count').onchange=e=>change({count:+e.target.value})
+$('profile').onchange=e=>preset(e.target.value)
+for(const el of document.querySelectorAll('[data-bg]'))el.onclick=()=>{
+ const panel=$('strip').parentElement
+ panel.style.background=el.dataset.bg;panel.classList.toggle('dim',el.dataset.bg!=='#FFFFFF')
+ for(const choice of document.querySelectorAll('[data-bg]'))choice.setAttribute('aria-pressed',el===choice)
+}
+$('fixed').onchange=e=>change({fixed:+e.target.value||null})
+$('spacing').onchange=e=>change({spacing:e.target.value})
+for(const id of ['bend','chroma','hue']){
+ $(id).oninput=e=>{if(!drag)drag=state;state={...state,[id]:+e.target.value};draw()}
+ $(id).onchange=()=>{if(drag){const old=drag;drag=null;change({},old)}}
+}
+$('undo').onclick=()=>{if(history.length){const h=history.pop();state=h.state;selected=h.selected;saved=h.saved;draw()}}
+$('reset').onclick=()=>change(structuredClone(initial))
+$('clear').onclick=()=>change({pins:{}})
+$('copy').onclick=()=>copy(generate(state).colors.map(c=>c.hex).join('\n'))
+$('one').onclick=()=>copy(generate(state).colors.find(c=>c.step===selected).hex)
+$('pin').onclick=()=>{
+ const g=generate(state),c=g.colors.find(c=>c.step===selected)
+ if(c.role==='base'){change({fixed:state.fixed?null:selected});return}
+ const pins={...state.pins}
+ if(pins[selected])delete pins[selected];else pins[selected]=c.hex
+ change({pins})
+}
+$('strip').onclick=e=>{let b=e.target.closest('button');if(b){selected=+b.dataset.step;draw();$('strip').querySelector('.selected').focus({preventScroll:true})}}
+$('all').onclick=()=>{tab='profiles';allMode=!allMode;draw()}
+for(const el of document.querySelectorAll('[data-tab]'))el.onclick=()=>{tab=el.dataset.tab;allMode=false;draw()}
+function draw(){
+ const g=generate(state)
+ let c=g.colors.find(t=>t.step===selected)??g.colors.find(t=>t.step===g.anchor)
+ selected=c.step
+ for(const id of ['base','count','profile','spacing','bend','chroma','hue'])$(id).value=state[id]
+ $('picker').value=state.base
+ $('fixed').value=state.fixed??''
+ $('undo').disabled=!history.length
+ $('clear').disabled=!Object.keys(state.pins).length
+ $('chromaV').textContent=fmt(state.chroma)+'×'
+ $('bendV').textContent=fmt(state.bend)
+ $('hueV').textContent=state.hue+'°'
+ $('all').textContent=allMode?'Свернуть':'Все 10'
+ $('title').textContent=state.profile+((state.bend||state.chroma!==1||state.hue)?' · Custom':'')
+ $('sub').textContent=state.base+'  ·  '+(state.fixed?'Fixed':'Auto')+' '+g.anchor+'  ·  '+state.count+' оттенков'
+ $('strip').style.minWidth=Math.max(625,state.count*63)+'px'
+ $('strip').innerHTML=g.colors.map(t=>'<button aria-pressed="'+(t.step===selected)+'" data-step="'+t.step+'" title="'+t.step+' '+t.hex+(t.mapped?' · снижена цветность':'')+'" class="sw '+(t.step===selected?'selected':'')+'" style="--sw:'+t.hex+'"><i>'+(t.role==='base'?'<em>База</em>':t.role==='pin'?'<em>Опора</em>':'')+(t.mapped?'<u></u>':'')+'</i><strong>'+t.step+'</strong><small>'+t.hex+'</small></button>').join('')
+ $('legend').innerHTML='<span>◦ Снижена цветность для sRGB · <b>'+g.colors.filter(t=>t.mapped).length+'</b></span><span>Опоры · <b>'+Object.keys(state.pins).length+'</b></span><span>Разброс шагов · <b>'+spread(g)+'</b></span>'
+ $('warn').textContent=g.issues.join(' · ')
+ $('num').textContent=c.step
+ $('edit').value=c.hex
+ $('coords').textContent='L '+fmt(c.actual.l*100,1)+'%   C '+fmt(c.actual.c,3)+'   H '+(c.actual.c?fmt(c.actual.h,1)+'°':'—')
+ $('pin').textContent=c.role==='base'?(state.fixed?'Вернуть Auto':'Фиксировать здесь'):c.role==='pin'?'Снять опору':'Закрепить'
+ $('note').textContent=(c.role==='base'?'Изменение HEX здесь меняет исходный цвет. Выбери другую ступень, чтобы закрепить оттенок.':'Изменение HEX закрепляет ступень. Снятие опоры сразу возвращает её под управление генератора.')+(c.mapped?' Цветность уменьшена с '+fmt(c.target.c,3)+' до '+fmt(c.actual.c,3)+'.':'')
+ for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-pressed',el.dataset.tab===tab)
+ show(g)
+}
+function mini(name,g,data,active,end){return '<button class="mini" aria-pressed="'+active+'" '+data+'><span>'+name+'</span>'+stripOf(g)+'<small>'+end+'</small></button>'}
+function show(g){
+ let v=$('view')
+ if(tab==='profiles'){
+  let sets=allMode?samples:[state.base]
+  v.innerHTML='<div class="meta">Выбери профиль, чтобы применить его настройки. Справа указана позиция исходного цвета.</div>'+sets.map(base=>(allMode?'<h3 style="margin-top:16px">'+base+'</h3>':'')+Object.keys(profiles).map(profile=>{
+   const r=generate({...state,base,profile,chroma:1,bend:0,hue:0})
+   return mini(profile,r,'data-p="'+profile+'" data-hex="'+base+'"',profile===state.profile&&base===state.base&&state.chroma===1&&!state.bend&&!state.hue,'→ '+r.anchor)
+  }).join('')).join('')
+  v.querySelectorAll('[data-p]').forEach(x=>x.onclick=()=>{allMode=false;change({profile:x.dataset.p,base:x.dataset.hex,chroma:1,bend:0,hue:0});$('title').scrollIntoView({block:'nearest'})})
+ }else if(tab==='curve'){
+  const vars={l:'Светлота',c:'Цветность',h:'Тон',gap:'ΔE OK'}
+  v.innerHTML='<div class="row"><div class="meta"><select id="metric" aria-label="Параметр">'+Object.entries(vars).map(([k,t])=>opt(t,k)).join('')+'</select></div><small>Пунктир — запрос, линия — итоговый HEX</small></div><div class="plot"></div>'
+  $('metric').value=metric;$('metric').onchange=e=>{metric=e.target.value;show(g)}
+  const data=key=>g.colors.map((c,i)=>metric==='gap'?(i?delta(c[key],g.colors[i-1][key]):null):metric==='h'&&!c[key].c?null:c[key][metric])
+  const actual=data('actual'),want=data('target')
+  const max=metric==='l'?1:metric==='h'?360:Math.max(.05,...actual,...want)*1.1
+  const X=i=>54+i*680/(actual.length-1),Y=y=>184-159*y/max
+  let out='<svg class="chart" viewBox="0 0 760 220" font-size="12" fill="#58616d">'
+  for(let j=0;j<=4;j++){let y=max*j/4;out+='<path d="M47 '+Y(y)+'H745" stroke="#e1e3e7"/><text x="40" y="'+(Y(y)+4)+'" text-anchor="end">'+fmt(y,metric==='h'?0:3)+'</text>'}
+  for(const a of [want,actual]){
+   a.forEach((y,i)=>{
+    if(y===null)return
+    if(i&&a[i-1]!==null)out+='<path d="M'+X(i-1)+' '+Y(a[i-1])+'L'+X(i)+' '+Y(y)+'" '+(a===want?'stroke="#9ca9bb" stroke-dasharray="5 4"':'stroke="#212a3d"')+' stroke-width="2"/>'
+   })
+  }
+  g.colors.forEach((c,i)=>{const a=actual[i];out+='<text x="'+X(i)+'" y="208" text-anchor="middle">'+c.step+'</text>';if(a!==null)out+='<circle cx="'+X(i)+'" cy="'+Y(a)+'" r="'+(c.step===selected?7:4)+'" stroke="#18212a" fill="'+c.hex+'"><title>'+c.step+' · '+fmt(a,4)+'</title></circle>'})
+  v.querySelector('.plot').innerHTML=out+'</svg>'
+  v.insertAdjacentHTML('beforeend','<p class="hint">'+(metric==='gap'?'Точка показывает расстояние OKLab до предыдущей ступени. У первой нет пары.':metric==='h'?'У нейтрального серого тон не определён. Значения 0° и 360° совпадают.':'Выбери оттенок в верхнем ряду, чтобы выделить точку на графике.')+'</p>')
+ }else if(tab==='compare'){
+  v.innerHTML='<h3>Распределение оттенков</h3>'+['index','number'].map((spacing,i)=>{
+   let r=generate({...state,spacing});return mini(i?'По номерам':'По порядку',r,'data-space="'+spacing+'"',state.spacing===spacing,spread(r))
+  }).join('')+'<p class="hint">Справа — коэффициент вариации ΔE OK между соседними цветами. Чем ближе к нулю, тем равномернее шаги. Для одноцветной шкалы коэффициент не определён. Сравни 8 и 12 оттенков.</p>'
+  v.querySelectorAll('[data-space]').forEach(x=>x.onclick=()=>change({spacing:x.dataset.space}))
+ }else{
+  const group=(t,detail)=>'<div class="trio">'+t.list.map((c,i)=>'<div>'+['Default','Hover','Active'][i]+'<span style="background:'+c.hex+';color:'+t.ink+'">Далее</span><b class="'+(pass(t.ratios[i])?'':'bad')+'">'+(pass(t.ratios[i])?'✓ ':'× ')+fmt(t.ratios[i],Math.abs(t.ratios[i]-4.5)<.01?4:2)+'</b><br>'+c.step+'</div>').join('')+'</div>'
+  v.innerHTML='<h3>Обычный текст · WCAG AA ≥ 4,5:1</h3><div class="sheet">'+[false,true].map((dark,i)=>{
+   const {base,best,changes}=recommend(g.colors,dark)
+   return '<div class="theme '+(dark?'night':'')+'"><b>'+(dark?'Dark':'Light')+' · '+base.ink+'</b><p>'+(saved[i]?'Применено':'Исходные назначения')+'</p>'+group(saved[i]?best:base)+(best&&changes?'<p>'+(saved[i]?'Было':'Предложение · замен '+changes)+'</p>'+group(saved[i]?base:best)+'<button data-apply="'+i+'">'+(saved[i]?'Вернуть назначения':'Применить к теме')+'</button>':base.ok?'Все три пары прошли':'Подходящей тройки нет. Попробуйте Auto или измените шкалу.')+'</div>'
+  }).join('')+'</div><p class="hint">Проверяется текст на заливке. Алгоритм меняет только назначения фона. Применённый вариант действует до следующей правки шкалы. Разные состояния проверяются также на порядок светлоты и экспериментальный порог ΔE OK ≥ 0,035.</p>'
+  v.querySelectorAll('[data-apply]').forEach(x=>x.onclick=()=>{const i=+x.dataset.apply;history.push({state,selected,saved:[...saved]});if(history.length>80)history.shift();saved[i]=!saved[i];draw()})
+ }
+}
+draw()
+</script></body></html>
