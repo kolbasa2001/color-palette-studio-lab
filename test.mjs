@@ -3,6 +3,7 @@ import {writeFileSync,readFileSync} from 'node:fs'
 import {display,normalize,lch,ratio,pass} from './color.ts'
 import {generate,initial,profiles,samples,steps} from './generator.ts'
 import {recommend,testGroup} from './buttons.ts'
+import {demo,workspaceScale,validateWorkspace,changeControl,toggleSync,buttonRoles,setPreset} from './workspace.ts'
 const G=(opts={})=>generate({...initial,...opts})
 assert.equal(normalize('cde'),'#CCDDEE')
 assert.throws(()=>normalize('#G00'))
@@ -117,4 +118,80 @@ for(let i=0;i<2000;i++){
 }
 console.log(stress)
 assert.deepEqual(stress,{repeats:0,inversions:0,noSolution:0,before:10493,after:12000})
+{
+ const project=demo(),p=project.palettes[0]
+ assert.deepEqual(workspaceScale(p).colors,generate(initial).colors)
+ for(const c of workspaceScale(p).colors)if([300,700].includes(c.step))p.pins[c.step]=c.hex
+ const original=workspaceScale(p).colors
+ toggleSync(p,'bend')
+ changeControl(p,'bend','dark',.5)
+ const changed=workspaceScale(p).colors
+ assert.deepEqual(changed.filter((c,i)=>c.hex!==original[i].hex).map(c=>c.step),[600,800,900])
+ toggleSync(p,'bend')
+ assert.equal(p.light.bend,.5)
+ setPreset(p,'Neutral')
+ assert.equal(p.dark.bend,0)
+ assert.deepEqual(workspaceScale(p).colors.filter(c=>c.role==='pin').map(c=>c.hex),Object.values(p.pins))
+ const lightBefore=buttonRoles(p,false)
+ p.roles[1][1]=900
+ assert.equal(buttonRoles(p,true).list[1].step,900)
+ assert.deepEqual(buttonRoles(p,false),lightBefore)
+ p.count=8
+ validateWorkspace(project)
+ assert.deepEqual(JSON.parse(JSON.stringify(project)),project)
+ p.roles=[{0:50,1:100,2:150},{0:200,1:400,2:500}]
+ p.fixed=800
+ assert.throws(()=>validateWorkspace(project),/Не хватает места/)
+}
+{
+ const project=demo(),p=project.palettes[0]
+ const hexes=()=>workspaceScale(p).colors.map(c=>c.hex)
+ const original=hexes()
+ assert.equal(original.length,11)
+ assert.equal(workspaceScale(p).colors[5].step,500)
+ delete p.baseLocked
+ validateWorkspace(project)
+ assert.equal(p.baseLocked,true)
+ assert.deepEqual(Object.values(p.synced),[true,true,true])
+ for(const [key,value] of [['bend',.5],['chroma',.6],['hue',20]]){
+   setPreset(p,'Balanced')
+   p.baseLocked=false
+   assert.deepEqual(hexes(),original)
+   changeControl(p,key,'dark',value)
+   assert.equal(p.light[key],value)
+   const moved=hexes()
+   assert.notEqual(moved[5],p.base)
+   assert.equal(p.base,original[5])
+   p.baseLocked=true
+   assert.equal(hexes()[5],p.base)
+   p.baseLocked=false
+   assert.deepEqual(hexes(),moved)
+ }
+ p.pins={300:original[3],700:original[7]}
+ p.fixed=500
+ toggleSync(p,'chroma')
+ const before=hexes()
+ changeControl(p,'chroma','dark',.25)
+ assert.deepEqual(hexes().slice(0,5),before.slice(0,5))
+ assert.equal(hexes()[7],original[7])
+ assert.notEqual(hexes()[5],original[5])
+ assert.equal(workspaceScale(p).anchor,500)
+ const restored=JSON.parse(JSON.stringify(project))
+ validateWorkspace(restored)
+ assert.deepEqual(workspaceScale(restored.palettes[0]),workspaceScale(p))
+}
+{
+ const p=demo().palettes[0]
+ p.baseLocked=false
+ toggleSync(p,'bend')
+ for(const base of [...samples,initial.base])for(const profile of Object.keys(profiles)){
+   p.base=base
+   setPreset(p,profile)
+   for(const light of [-.8,-.4,0,.4,.8])for(const dark of [-.8,-.4,0,.4,.8]){
+     changeControl(p,'bend','light',light)
+     changeControl(p,'bend','dark',dark)
+     assert.deepEqual(workspaceScale(p).warnings,[],JSON.stringify({base,profile,light,dark}))
+   }
+ }
+}
 console.log('PASS')
